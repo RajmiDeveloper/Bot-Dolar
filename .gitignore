@@ -1,0 +1,5 @@
+.env
+chats.csv
+log.csv
+__pycache__/
+*.pyc
