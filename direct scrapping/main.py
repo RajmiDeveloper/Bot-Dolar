@@ -12,7 +12,7 @@ token = os.getenv("TOKEN")
 oficial_txt = "Link a Dólar MEP"
 mep_txt = "Link a Dólar Oficial"
 bot = telebot.TeleBot(token)
-
+own_rute = os.path.dirname(os.path.abspath(__file__))
 known_chat_ids = set()
 def get_dolar_report_text():
     """
@@ -82,7 +82,7 @@ def start_bot():
 
 def get_chats():
     known_chat_ids = set()
-    lines = every_line("chats.csv")
+    lines = every_line(os.path.join(own_rute, "chats.csv"))
     for l in lines:
         known_chat_ids.add(l['id'])
 

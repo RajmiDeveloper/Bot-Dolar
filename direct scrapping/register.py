@@ -1,4 +1,5 @@
 import csv
+import os
 from collections import deque
 
 struct_line = {
@@ -6,30 +7,23 @@ struct_line = {
     "mepof",
     "ofmep",
 }
-
+own_rute = os.path.dirname(os.path.abspath(__file__))
 def last_line():
-    nombre_archivo = 'log.csv'
+    log_file = './log.csv'
+    log_file = os.path.join(own_rute, log_file)
 
     try:
-        with open(nombre_archivo, 'r', encoding='utf-8') as f:
-            # 1. Creamos un lector de CSV
+        with open(log_file, 'r', encoding='utf-8') as f:
             lector = csv.reader(f)
-            
-            # 2. Creamos una 'deque' (cola de doble extremo) con maxlen=1
-            #    Esto consume el lector y guarda SOLAMENTE el último elemento.
             q = deque(lector, maxlen=1)
-        
-        # 3. Comprobamos si la cola tiene algo (si el archivo no estaba vacío)
         if q:
-            # q es una deque; para obtener el elemento, usamos el índice [0]
             ultima_linea = q[0]
             return ultima_linea
-            # Ejemplo: ['dato_final_1', 'dato_final_2']
         else:
             print("El archivo está vacío.")
 
     except FileNotFoundError:
-        print(f"Error: No se encontró el archivo '{nombre_archivo}'")
+        print(f"Error: No se encontró el archivo '{log_file}'")
     except Exception as e:
         print(f"Ocurrió un error: {e}")
 
